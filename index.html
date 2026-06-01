@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supreme Cutz Barbershop | Newark, NJ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #b8924a;
+      --red-light: #d4a85c;
+      --black: #2a2723;
+      --off-black: #312e2a;
+      --dark: #3a3630;
+      --white: #f0e8d8;
+      --cream: #a89880;
+      --gray: #7a7060;
+      --stripe-white: rgba(240,232,216,0.04);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* BARBER POLE STRIPE UTILITY */
+    .stripe-bg {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 18px,
+        var(--stripe-white) 18px,
+        var(--stripe-white) 20px
+      );
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2.5rem;
+      height: 64px;
+      background: var(--black);
+      border-bottom: 3px solid var(--red);
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .nav-logo-main {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+    }
+
+    .nav-logo-sub {
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--red-light); }
+
+    .nav-cta {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 0.4rem 1.1rem;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--red-light) !important; color: var(--white) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding-top: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3rem 5rem 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pole-icon {
+      display: flex;
+      gap: 3px;
+    }
+
+    .pole-stripe {
+      width: 6px;
+      height: 28px;
+      border-radius: 2px;
+    }
+
+    .pole-stripe:nth-child(1) { background: var(--red); }
+    .pole-stripe:nth-child(2) { background: var(--white); }
+    .pole-stripe:nth-child(3) { background: #2563eb; }
+
+    .hero-eyebrow-text {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 10vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero h1 .accent { color: var(--red); }
+
+    .hero-tagline {
+      font-size: 1rem;
+      color: var(--cream);
+      margin: 1.5rem 0 2.5rem;
+      line-height: 1.7;
+      font-weight: 300;
+      max-width: 36ch;
+      border-left: 3px solid var(--red);
+      padding-left: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+
+    .btn-red:hover { background: var(--red-light); }
+
+    .btn-ghost {
+      border: 1px solid rgba(240,236,228,0.25);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: border-color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-ghost:hover { border-color: var(--white); }
+
+    .hero-info-strip {
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .info-chip {}
+    .info-chip-label { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.2rem; }
+    .info-chip-val { font-size: 0.85rem; font-weight: 600; color: var(--white); }
+
+    .hero-right {
+      position: relative;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-right-bg {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 20px,
+        rgba(192,57,43,0.04) 20px,
+        rgba(192,57,43,0.04) 22px
+      );
+    }
+
+    .hero-big-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(6rem, 14vw, 14rem);
+      color: rgba(255,255,255,0.04);
+      letter-spacing: 0.05em;
+      text-align: center;
+      line-height: 1;
+      user-select: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-scissors {
+      position: absolute;
+      font-size: 8rem;
+      opacity: 0.06;
+      transform: rotate(-20deg);
+      user-select: none;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      width: 100px;
+      height: 100px;
+      background: var(--red);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .hero-badge-main { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; line-height: 1; }
+    .hero-badge-sub { font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; opacity: 0.85; }
+
+    /* RED BANNER */
+    .red-banner {
+      background: var(--red);
+      padding: 0.85rem 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      overflow: hidden;
+    }
+
+    .banner-marquee {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .banner-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .banner-dot { width: 5px; height: 5px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+
+    /* SERVICES */
+    .services-section {
+      padding: 6rem 2.5rem;
+      background: var(--off-black);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .services-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .services-table thead tr {
+      border-bottom: 1px solid var(--red);
+    }
+
+    .services-table thead th {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      padding: 0 0 0.75rem;
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .services-table thead th:last-child { text-align: right; }
+
+    .services-table tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.15s;
+      cursor: default;
+    }
+
+    .services-table tbody tr:hover { background: rgba(192,57,43,0.06); }
+
+    .services-table td {
+      padding: 1.25rem 0;
+    }
+
+    .svc-num {
+      font-size: 0.65rem;
+      color: var(--red);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      width: 2.5rem;
+    }
+
+    .svc-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+      color: var(--white);
+    }
+
+    .svc-desc {
+      font-size: 0.8rem;
+      color: var(--gray);
+      max-width: 34ch;
+    }
+
+    .svc-time {
+      font-size: 0.75rem;
+      color: var(--gray);
+      text-align: center;
+    }
+
+    .svc-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--red);
+      letter-spacing: 0.04em;
+      text-align: right;
+    }
+
+    /* VIBE SECTION */
+    .vibe-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      min-height: 480px;
+    }
+
+    .vibe-block {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 2rem;
+      background: var(--dark);
+    }
+
+    .vibe-block:nth-child(2) { background: var(--red); }
+
+    .vibe-block-inner { position: relative; z-index: 1; }
+
+    .vibe-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .vibe-sub {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.5;
+    }
+
+    .vibe-block:nth-child(2) .vibe-sub { color: rgba(255,255,255,0.8); }
+
+    .vibe-bg-num {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 9rem;
+      right: -1rem;
+      bottom: -1.5rem;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .vibe-block:nth-child(2) .vibe-bg-num { color: rgba(255,255,255,0.08); }
+
+    /* ABOUT */
+    .about-section {
+      padding: 6rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img-col {
+      position: relative;
+    }
+
+    .about-img-box {
+      aspect-ratio: 4/5;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+      border-top: 4px solid var(--red);
+    }
+
+    .about-img-box-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(255,255,255,0.04);
+      letter-spacing: 0.06em;
+    }
+
+    .about-img-box-inner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent, transparent 24px,
+        rgba(192,57,43,0.04) 24px, rgba(192,57,43,0.04) 26px
+      );
+    }
+
+    .pull-quote {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--red);
+      padding: 1.5rem;
+      max-width: 200px;
+    }
+
+    .pull-quote-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .about-text-col {}
+
+    .about-text-col p {
+      font-size: 0.92rem;
+      color: var(--cream);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+      font-weight: 300;
+    }
+
+    .about-stats-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .a-stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--red);
+      margin-bottom: 0.1rem;
+    }
+
+    .a-stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* CONTACT */
+    .contact-section {
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .contact-left {
+      padding: 5rem 2.5rem;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .contact-right {
+      padding: 5rem 2.5rem;
+      background: var(--red);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .contact-right h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+    }
+
+    .contact-right p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      opacity: 0.85;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .c-item-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+
+    .c-item-val {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .c-item-val a { color: var(--white); text-decoration: none; }
+    .c-item-val a:hover { color: var(--red-light); }
+
+    .hours-list { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.3rem; }
+    .h-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding-bottom: 0.4rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .h-day { color: var(--gray); }
+    .h-time { color: var(--white); font-weight: 500; }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      border-top: 3px solid var(--red);
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+    }
+
+    .footer-copy { font-size: 0.7rem; color: var(--gray); }
+
+    /* CHAT */
+    #chat-toggle {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 999;
+      width: 54px;
+      height: 54px;
+      background: var(--red);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 28px rgba(192,57,43,0.45);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    #chat-toggle:hover { background: var(--red-light); transform: scale(1.05); }
+
+    #chat-box {
+      position: fixed;
+      bottom: 5.25rem;
+      right: 1.75rem;
+      z-index: 998;
+      width: 340px;
+      background: #111;
+      border: 1px solid rgba(192,57,43,0.3);
+      border-top: 3px solid var(--red);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.7);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #chat-box.open { display: flex; animation: chatpop 0.2s ease; }
+
+    @keyframes chatpop {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-head {
+      background: var(--red);
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-head-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+    }
+
+    .chat-head-status { font-size: 0.65rem; opacity: 0.75; margin-top: 1px; }
+
+    .chat-x {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 1.1rem;
+      opacity: 0.75;
+      line-height: 1;
+    }
+
+    .chat-x:hover { opacity: 1; }
+
+    .chat-msgs {
+      flex: 1;
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .msg.bot {
+      background: #1e1e1e;
+      color: var(--white);
+      border-radius: 0 8px 8px 8px;
+      align-self: flex-start;
+    }
+
+    .msg.user {
+      background: var(--red);
+      color: white;
+      font-weight: 600;
+      border-radius: 8px 8px 0 8px;
+      align-self: flex-end;
+    }
+
+    .chat-qr {
+      padding: 0.5rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .qr {
+      background: none;
+      border: 1px solid rgba(192,57,43,0.4);
+      color: var(--red-light);
+      padding: 0.3rem 0.7rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.15s;
+    }
+
+    .qr:hover { background: var(--red); color: white; border-color: var(--red); }
+
+    .chat-input-row {
+      display: flex;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    #chat-input {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 0.8rem 1rem;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    #chat-input::placeholder { color: #555; }
+
+    #chat-send {
+      background: none;
+      border: none;
+      border-left: 1px solid rgba(255,255,255,0.05);
+      padding: 0.8rem 1rem;
+      cursor: pointer;
+      color: var(--red);
+      font-size: 1rem;
+      transition: color 0.15s;
+    }
+
+    #chat-send:hover { color: var(--red-light); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .about-section { grid-template-columns: 1fr; }
+      .contact-section { grid-template-columns: 1fr; }
+      .vibe-section { grid-template-columns: 1fr; }
+      nav { padding: 0 1.5rem; }
+      .nav-links { gap: 1rem; }
+      .services-section, .about-section, .contact-left, .contact-right { padding: 4rem 1.5rem; }
+      .hero-left { padding: 4rem 1.5rem; }
+      .red-banner { padding: 0.85rem 1.5rem; }
+      footer { padding: 1.25rem 1.5rem; }
+      #chat-box { width: calc(100vw - 3rem); right: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-main">Supreme Cutz</div>
+    <div class="nav-logo-sub">Newark, NJ · Est. 150 South St.</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:9739019063" class="nav-cta">Call Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="pole-icon">
+        <div class="pole-stripe"></div>
+        <div class="pole-stripe"></div>
+        <div class="pole-stripe"></div>
+      </div>
+      <span class="hero-eyebrow-text">Newark's Finest · Walk-Ins Welcome</span>
+    </div>
+
+    <h1>SUPREME<br><span class="accent">CUTZ</span></h1>
+
+    <p class="hero-tagline">
+      Sharp fades. Clean lines. Real skill.<br>
+      150 South Street, Newark NJ — where the neighborhood comes to look right.
+    </p>
+
+    <div class="hero-actions">
+      <a href="tel:9739019063" class="btn-red">Call to Book</a>
+      <a href="#services" class="btn-ghost">See Prices</a>
+    </div>
+
+    <div class="hero-info-strip">
+      <div class="info-chip">
+        <div class="info-chip-label">Phone</div>
+        <div class="info-chip-val">(973) 901-9063</div>
+      </div>
+      <div class="info-chip">
+        <div class="info-chip-label">Walk-Ins</div>
+        <div class="info-chip-val">Always Welcome</div>
+      </div>
+      <div class="info-chip">
+        <div class="info-chip-label">Open</div>
+        <div class="info-chip-val">Mon – Sun</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-scissors">✂</div>
+    <div class="hero-big-text">SC</div>
+    <div class="hero-badge">
+      <span class="hero-badge-main">NWK</span>
+      <span class="hero-badge-sub">Newark<br>New Jersey</span>
+    </div>
+  </div>
+</section>
+
+<!-- RED BANNER -->
+<div class="red-banner">
+  <div class="banner-marquee">
+    <span class="banner-item"><span class="banner-dot"></span>Fresh Fades</span>
+    <span class="banner-item"><span class="banner-dot"></span>Clean Shape-Ups</span>
+    <span class="banner-item"><span class="banner-dot"></span>Beard Trims</span>
+    <span class="banner-item"><span class="banner-dot"></span>Kids Cuts</span>
+    <span class="banner-item"><span class="banner-dot"></span>Walk-Ins Welcome</span>
+    <span class="banner-item"><span class="banner-dot"></span>Newark's Finest</span>
+    <span class="banner-item"><span class="banner-dot"></span>150 South Street</span>
+    <span class="banner-item"><span class="banner-dot"></span>Fresh Fades</span>
+    <span class="banner-item"><span class="banner-dot"></span>Clean Shape-Ups</span>
+    <span class="banner-item"><span class="banner-dot"></span>Beard Trims</span>
+    <span class="banner-item"><span class="banner-dot"></span>Kids Cuts</span>
+    <span class="banner-item"><span class="banner-dot"></span>Walk-Ins Welcome</span>
+    <span class="banner-item"><span class="banner-dot"></span>Newark's Finest</span>
+    <span class="banner-item"><span class="banner-dot"></span>150 South Street</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Menu</div>
+      <h2 class="section-title">Services & Prices</h2>
+    </div>
+  </div>
+
+  <table class="services-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Service</th>
+        <th>Description</th>
+        <th style="text-align:center">Time</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="svc-num">01</td>
+        <td class="svc-name">Classic Cut</td>
+        <td class="svc-desc">Scissor or clipper cut tailored to your look</td>
+        <td class="svc-time">30 min</td>
+        <td class="svc-price">$20</td>
+      </tr>
+      <tr>
+        <td class="svc-num">02</td>
+        <td class="svc-name">Fade</td>
+        <td class="svc-desc">Low, mid, or high fade — blended clean every time</td>
+        <td class="svc-time">40 min</td>
+        <td class="svc-price">$25</td>
+      </tr>
+      <tr>
+        <td class="svc-num">03</td>
+        <td class="svc-name">Shape Up</td>
+        <td class="svc-desc">Edge-up and line work, sharp hairline definition</td>
+        <td class="svc-time">20 min</td>
+        <td class="svc-price">$15</td>
+      </tr>
+      <tr>
+        <td class="svc-num">04</td>
+        <td class="svc-name">Beard Trim</td>
+        <td class="svc-desc">Full sculpting, lining, and conditioning</td>
+        <td class="svc-time">20 min</td>
+        <td class="svc-price">$15</td>
+      </tr>
+      <tr>
+        <td class="svc-num">05</td>
+        <td class="svc-name">Full Groom</td>
+        <td class="svc-desc">Haircut + beard combo — the complete look</td>
+        <td class="svc-time">55 min</td>
+        <td class="svc-price">$35</td>
+      </tr>
+      <tr>
+        <td class="svc-num">06</td>
+        <td class="svc-name">Kids Cut</td>
+        <td class="svc-desc">Patient, careful cuts for the little ones</td>
+        <td class="svc-time">25 min</td>
+        <td class="svc-price">$18</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- VIBE -->
+<div class="vibe-section">
+  <div class="vibe-block">
+    <div class="vibe-bg-num">500</div>
+    <div class="vibe-block-inner">
+      <div class="vibe-label">500+<br>Happy Clients</div>
+      <div class="vibe-sub">Every month, hundreds trust us with their look</div>
+    </div>
+  </div>
+  <div class="vibe-block">
+    <div class="vibe-bg-num">✂</div>
+    <div class="vibe-block-inner">
+      <div class="vibe-label">Walk-Ins<br>Always Welcome</div>
+      <div class="vibe-sub">No appointment needed — just pull up</div>
+    </div>
+  </div>
+  <div class="vibe-block">
+    <div class="vibe-bg-num">NWK</div>
+    <div class="vibe-block-inner">
+      <div class="vibe-label">Rooted in<br>Newark</div>
+      <div class="vibe-sub">Community first — always has been</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-img-col">
+    <div class="about-img-box">
+      <div class="about-img-box-inner">SUPREME CUTZ</div>
+    </div>
+    <div class="pull-quote">
+      <div class="pull-quote-text">"Every Cut Tells a Story"</div>
+    </div>
+  </div>
+
+  <div class="about-text-col">
+    <div class="section-eyebrow">Who We Are</div>
+    <h2 class="section-title" style="margin-bottom: 1.5rem;">More Than<br>a Haircut</h2>
+    <p>
+      Supreme Cutz has been holding it down on South Street for years. We're not just cutting hair — we're part of the neighborhood. Walk in, feel at home, leave looking fresh.
+    </p>
+    <p>
+      Every barber here brings real skill and real care. Fades, shape-ups, line work, kids cuts — we do it all. And we do it right.
+    </p>
+    <p>
+      No appointment needed. No attitude. Just great cuts at a fair price, every single time.
+    </p>
+    <div class="about-stats-row">
+      <div>
+        <div class="a-stat-num">5★</div>
+        <div class="a-stat-label">Community rating</div>
+      </div>
+      <div>
+        <div class="a-stat-num">7</div>
+        <div class="a-stat-label">Days a week</div>
+      </div>
+      <div>
+        <div class="a-stat-num">NWK</div>
+        <div class="a-stat-label">Proudly Newark</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left">
+    <div class="section-eyebrow">Find Us</div>
+    <h2 class="section-title" style="margin-bottom: 2rem;">Come Through</h2>
+    <div class="contact-info-list">
+      <div>
+        <div class="c-item-label">Address</div>
+        <div class="c-item-val">150 South Street, Newark, NJ 07114</div>
+      </div>
+      <div>
+        <div class="c-item-label">Phone</div>
+        <div class="c-item-val"><a href="tel:9739019063">(973) 901-9063</a></div>
+      </div>
+      <div>
+        <div class="c-item-label">Hours</div>
+        <div class="hours-list">
+          <div class="h-row"><span class="h-day">Monday – Friday</span><span class="h-time">9:00 AM – 8:00 PM</span></div>
+          <div class="h-row"><span class="h-day">Saturday</span><span class="h-time">8:00 AM – 7:00 PM</span></div>
+          <div class="h-row"><span class="h-day">Sunday</span><span class="h-time">10:00 AM – 5:00 PM</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-right">
+    <h3>Ready to Look Supreme?</h3>
+    <p>Walk-ins welcome all day. Or call ahead to let us know you're on the way — we'll have you taken care of.</p>
+    <a href="tel:9739019063" class="btn-ghost" style="border-color:rgba(255,255,255,0.4); align-self:flex-start;">
+      Call (973) 901-9063
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Supreme Cutz</div>
+  <div class="footer-copy">© 2026 Supreme Cutz Barbershop · 150 South Street, Newark NJ · All rights reserved</div>
+</footer>
+
+<!-- CHAT WIDGET -->
+<button id="chat-toggle" onclick="toggleChat()" aria-label="Chat">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </svg>
+</button>
+
+<div id="chat-box">
+  <div class="chat-head">
+    <div>
+      <div class="chat-head-name">Supreme Cutz 💈</div>
+      <div class="chat-head-status">Ask us anything — we got you</div>
+    </div>
+    <button class="chat-x" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-msgs" id="chat-msgs">
+    <div class="msg bot">What's good! Welcome to Supreme Cutz. What can I help you with?</div>
+  </div>
+  <div class="chat-qr" id="chat-qr">
+    <button class="qr" onclick="qr('Hours')">Hours</button>
+    <button class="qr" onclick="qr('Services & prices')">Prices</button>
+    <button class="qr" onclick="qr('Location')">Location</button>
+    <button class="qr" onclick="qr('Do I need an appointment?')">Appointments</button>
+  </div>
+  <div class="chat-input-row">
+    <input id="chat-input" placeholder="Type a message..." onkeydown="if(event.key==='Enter')send()" />
+    <button id="chat-send" onclick="send()">➤</button>
+  </div>
+</div>
+
+<script>
+  function toggleChat() {
+    document.getElementById('chat-box').classList.toggle('open');
+  }
+
+  const R = {
+    hours:   "We're open 7 days:\n📅 Mon–Fri · 9am–8pm\n📅 Saturday · 8am–7pm\n📅 Sunday · 10am–5pm",
+    loc:     "Find us at:\n📍 150 South Street, Newark, NJ 07114\nEasy to find — come through!",
+    prices:  "Here's the menu:\n💈 Classic Cut · $20\n💈 Fade · $25\n✂️ Shape Up · $15\n🧔 Beard Trim · $15\n✂️ Full Groom · $35\n👦 Kids Cut · $18",
+    appt:    "No appointment needed — walk-ins are always welcome. If you wanna call ahead: 📞 (973) 901-9063",
+    phone:   "Reach us at:\n📞 (973) 901-9063\nCall or text anytime during business hours.",
+    kids:    "Yes! Kids cuts are $18. We take our time and make sure every kid leaves happy 👦",
+    beard:   "Beard trim is $15 — sculpting, lining, and conditioning. Full groom (cut + beard) is $35.",
+    parking: "Street parking is available on South Street. Come through!",
+    fallback:"Not sure about that one! Best to give the shop a call and they'll take care of you:\n📞 (973) 901-9063"
+  };
+
+  function match(t) {
+    t = t.toLowerCase();
+    if (/hour|open|clos|time|when/.test(t)) return R.hours;
+    if (/where|address|location|direction|find|map/.test(t)) return R.loc;
+    if (/price|cost|how much|charge|service|menu|fade|cut|offer/.test(t)) return R.prices;
+    if (/appoint|walk.?in|reserv|book/.test(t)) return R.appt;
+    if (/phone|call|number|contact|reach/.test(t)) return R.phone;
+    if (/kid|child|son|boy|daughter|girl/.test(t)) return R.kids;
+    if (/beard/.test(t)) return R.beard;
+    if (/park/.test(t)) return R.parking;
+    if (/hi|hello|hey|sup|what'?s up/.test(t)) return "Hey! 👋 What can I help you with? Ask about hours, prices, or location.";
+    if (/thank/.test(t)) return "Anytime! See you at the shop 💈";
+    return null;
+  }
+
+  function addMsg(text, who) {
+    const c = document.getElementById('chat-msgs');
+    const d = document.createElement('div');
+    d.className = 'msg ' + who;
+    d.textContent = text;
+    c.appendChild(d);
+    c.scrollTop = c.scrollHeight;
+  }
+
+  function qr(text) {
+    addMsg(text, 'user');
+    document.getElementById('chat-qr').style.display = 'none';
+    setTimeout(() => addMsg(match(text) || R.fallback, 'bot'), 320);
+  }
+
+  function send() {
+    const inp = document.getElementById('chat-input');
+    const t = inp.value.trim();
+    if (!t) return;
+    addMsg(t, 'user');
+    inp.value = '';
+    document.getElementById('chat-qr').style.display = 'none';
+    setTimeout(() => addMsg(match(t) || R.fallback, 'bot'), 320);
+  }
+</script>
+</body>
+</html>
